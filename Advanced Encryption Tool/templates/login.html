@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <script>
+            alert("{{ messages[0] }}");
+        </script>
+    {% endif %}
+    {% endwith %}
+
+<div class="bg"></div>
+
+<div class="login-container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+        <div class="ring">
+            <div class="fingerprint"></div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <div class="logo">SecureVault</div>
+        <div class="welcome">Welcome</div>
+
+        <form class="login-form"
+            method="POST"
+            action="/auth">
+
+            <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            required>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required>
+
+            <div class="links">
+
+                <a href="#">Terms of Use</a>
+
+                <a href="#">Privacy Policy</a>
+
+            </div>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function handleLogin(event) {
+
+    event.preventDefault();
+
+    // Redirect to dashboard route
+    window.location.href = "/dashboard";
+
+}
+
+</script>
+
+</body>
+</html>
